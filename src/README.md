@@ -6,6 +6,8 @@
 
 A FastAPI application that enables Slalom consultants to register their capabilities and manage consulting expertise across the organization.
 
+The app now uses a local SQLite database with startup migrations and seed data.
+
 ## Features
 
 - View all available consulting capabilities
@@ -31,6 +33,14 @@ A FastAPI application that enables Slalom consultants to register their capabili
    - API documentation: http://localhost:8000/docs
    - Alternative documentation: http://localhost:8000/redoc
    - Capabilities Dashboard: http://localhost:8000/
+
+## Data Persistence
+
+- SQLite database file: `src/data/capabilities.db`
+- Migrations are applied automatically during app startup.
+- If the database is empty, initial seed capabilities and consultants are inserted automatically.
+
+To reset local data, delete `src/data/capabilities.db` and restart the app.
 
 ## API Endpoints
 
@@ -61,7 +71,7 @@ The application uses a consulting-focused data model:
    - Certifications
    - Availability
 
-All data is currently stored in memory for this learning exercise. In a production environment, this would be backed by a robust database system.
+All data is now stored in SQLite for this learning exercise. In a production environment, this could be swapped for a managed database service.
 
 ## Future Enhancements
 
